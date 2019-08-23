@@ -39,7 +39,7 @@ spec:
 
 kubectl apply -f app_pod_svc.yaml
 
-= app_pod_svc.yaml
+= db_pod_svc.yaml
 ----------------
 apiVersion: v1
 
