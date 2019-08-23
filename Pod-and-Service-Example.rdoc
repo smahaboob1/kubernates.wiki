@@ -79,6 +79,7 @@ kubectl apply -f db_pod_svc.yaml
 Output:
 -------
 kubectl get all -o wide
+
 NAME             READY   STATUS    RESTARTS   AGE   IP            NODE                   NOMINATED NODE   READINESS GATES
 
 pod/db           1/1     Running   0          11m   10.244.1.15   kworker1.example.com   <none>           <none>
