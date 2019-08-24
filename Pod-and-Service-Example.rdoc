@@ -1,100 +1,10 @@
-= app_pod_svc.yaml
-----------------
-apiVersion: v1
+= POD and Service Example
 
-kind: Pod
 
-metadata:
-  name: tomcat-pod
-  labels:
-    name: tomcat-pod
-    context: docker-k8s-lab
-spec:
-  containers:
-    -
-      name: tomcat
-      image: smahaboob/app
-      env:
-      - name: DB_PORT_3306_TCP_ADDR
-        value: mysql                  #service name of mysql
-      ports:
-        - containerPort: 8080
----
-apiVersion: v1
-
-kind: Service
-
-metadata:
-  name: tomcat-service
-  labels:
-    name: tomcat-pod
-    context: docker-k8s-lab
-spec:
-  ports:
-    - port: 8080
-  selector:
-    name: tomcat-pod
-    context: docker-k8s-lab
-  type: NodePort
+git clone https://github.com/smahaboob1/kubernates.git
 
 kubectl apply -f app_pod_svc.yaml
 
-= db_pod_svc.yaml
-----------------
-apiVersion: v1
-
-kind: Pod
-
-metadata:
-  name: db
-  labels:
-    name: db
-    context: docker-k8s-lab
-spec:
-  containers:
-    -
-      name: db
-      image: smahaboob/db
-      ports:
-        - containerPort: 3306
----
-apiVersion: v1
-
-kind: Service
-
-metadata:
-  name: db
-  labels:
-    name: db
-    context: docker-k8s-lab
-spec:
-  ports:
-    - port: 3306
-  selector:
-    name: db
-    context: docker-k8s-lab
-
 kubectl apply -f db_pod_svc.yaml
-
-Output:
--------
-kubectl get all -o wide
-
-NAME             READY   STATUS    RESTARTS   AGE   IP            NODE                   NOMINATED NODE   READINESS GATES
-
-pod/db           1/1     Running   0          11m   10.244.1.15   kworker1.example.com   <none>           <none>
-
-pod/tomcat-pod   1/1     Running   0          11m   10.244.2.11   kworker2.example.com   <none>           <none>
-
-
-
-NAME                     TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE   SELECTOR
-
-service/db               ClusterIP   10.97.76.196   <none>        3306/TCP         11m   context=docker-k8s-lab,name=db
-
-service/kubernetes       ClusterIP   10.96.0.1      <none>        443/TCP          12m   <none>
-
-service/tomcat-service   NodePort    10.110.12.92   <none>        8080:30020/TCP   11m   context=docker-k8s-
-lab,name=tomcat-pod
 
 http://kmaster:30020/employee-management-0.0.1-SNAPSHOT/employees
